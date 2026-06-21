@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTO CRAFT | Premium Car Maintenance Center</title>
+  
+  <!-- Premium Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Cairo:wght@300;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION
+       ========================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#/" class="logo">
+        <span class="logo-white">AUTO</span><span class="logo-red">CRAFT</span>
+      </a>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="#/" data-i18n="nav_home">Home</a></li>
+          <li><a href="#/services" data-i18n="nav_services">Services</a></li>
+          <li><a href="#/about" data-i18n="nav_about">About</a></li>
+          <li><a href="#/contact" data-i18n="nav_contact">Contact</a></li>
+          
+          <!-- Dynamic Authenticated Links -->
+          <li class="nav-user"><a href="#/dashboard" data-i18n="nav_dashboard">Dashboard</a></li>
+          <li class="nav-admin-link"><a href="#/admin" data-i18n="nav_admin">Admin Dashboard</a></li>
+          <li class="nav-user nav-admin-link"><a href="#/book" class="nav-cta" data-i18n="nav_book">Book Appointment</a></li>
+          
+          <li class="nav-guest"><a href="#/login" class="nav-login-btn" data-i18n="nav_login">Login</a></li>
+          <li class="nav-user nav-admin-link"><a href="javascript:void(0)" onclick="logoutUser()" class="nav-logout-btn" data-i18n="nav_logout">Logout</a></li>
+        </ul>
+      </nav>
+
+      <!-- Language Toggle Interface -->
+      <div class="lang-selector">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <span class="lang-divider">|</span>
+        <button class="lang-btn" data-lang="ar">AR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN APP CONTAINER (SPA PAGES)
+       ========================================== -->
+  <main class="app-main-content">
+
+    <!-- 1. HOME PAGE SECTION -->
+    <section id="page-home" class="app-page">
+      <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+          <h1 class="hero-title animate-slide-up" data-i18n="hero_title">Your Car, Our Craft</h1>
+          <p class="hero-subtitle animate-slide-up" data-i18n="hero_subtitle">Experience high-end automotive service tailored for luxury and performance vehicles.</p>
+          <div class="hero-actions animate-slide-up">
+            <a href="#/book" class="btn btn-red" data-i18n="hero_book_btn">Book Appointment</a>
+            <a href="#/login" class="btn btn-border nav-guest" data-i18n="hero_login_btn">Client Login</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Trust Badges -->
+      <div class="trust-badges-section container">
+        <div class="badge-grid">
+          <div class="badge-item">
+            <div class="badge-icon">🛠️</div>
+            <h4 data-i18n="about_feature_4">Certified Master Techs</h4>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">💻</div>
+            <h4 data-i18n="about_feature_2">150-Point Diagnostics</h4>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">🔩</div>
+            <h4 data-i18n="about_feature_3">OEM Genuine Parts</h4>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">🇩🇪</div>
+            <h4 data-i18n="about_feature_1">German & Italian Specialists</h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Offers Section -->
+      <div class="offers-section container">
+        <h2 class="section-title text-center">Exclusive Maintenance Packages</h2>
+        <div class="offers-grid">
+          <div class="offer-card">
+            <span class="offer-badge">15% OFF</span>
+            <h3>Premium Oil & Filters</h3>
+            <p>Full engine inspection, fluid top-up, and synthetic Mobil-1 oil change.</p>
+            <div class="offer-price">$85 <span class="old-price">$100</span></div>
+            <a href="#/book" class="btn btn-red btn-sm">Claim Package</a>
+          </div>
+          <div class="offer-card featured">
+            <span class="offer-badge">BEST VALUE</span>
+            <h3>Track Ready Diagnostic</h3>
+            <p>Dyno testing, structural alignment, computerized engine scan & tuning consultation.</p>
+            <div class="offer-price">$199 <span class="old-price">$280</span></div>
+            <a href="#/book" class="btn btn-red btn-sm">Claim Package</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES PAGE SECTION -->
+    <section id="page-services" class="app-page container">
+      <div class="page-header text-center">
+        <h1 class="section-title" data-i18n="service_title">Our Premium Services</h1>
+        <p class="section-subtitle" data-i18n="service_subtitle">Explore our catalog of custom-tailored maintenance, tuning, and structural repair services.</p>
+      </div>
+      <div class="services-grid-container" id="services-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- 3. ABOUT PAGE SECTION -->
+    <section id="page-about" class="app-page container">
+      <div class="about-grid">
+        <div class="about-text-content">
+          <h1 class="section-title" data-i18n="about_title">About AUTO CRAFT</h1>
+          <p class="lead-text" data-i18n="about_text_1">Established in 2018, AUTO CRAFT represents the absolute pinnacle of automotive care. We combine advanced diagnostic engineering with artisanal mechanical dedication.</p>
+          <p data-i18n="about_text_2">Our state-of-the-art facility is equipped to handle premium imports, exotic supercars, and high-performance daily vehicles. Every service is logged, certified, and fully warrantied.</p>
+          
+          <ul class="about-checklist">
+            <li><span class="check-icon">✓</span> <span data-i18n="about_feature_1">German & Italian Specialists</span></li>
+            <li><span class="check-icon">✓</span> <span data-i18n="about_feature_2">150-Point Computer Diagnostics</span></li>
+            <li><span class="check-icon">✓</span> <span data-i18n="about_feature_3">OEM Genuine Certified Parts</span></li>
+            <li><span class="check-icon">✓</span> <span data-i18n="about_feature_4">Certified Master Techs</span></li>
+          </ul>
+        </div>
+        <div class="about-image-container">
+          <!-- Styled CSS container representing high-end garage -->
+          <div class="garage-visual">
+            <div class="visual-line"></div>
+            <div class="visual-logo">AUTO CRAFT</div>
+            <div class="visual-text">PRECISION LAB</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT PAGE SECTION -->
+    <section id="page-contact" class="app-page container">
+      <h1 class="section-title text-center" data-i18n="contact_title">Get In Touch</h1>
+      
+      <div class="contact-grid">
+        <!-- Left: Details & Maps -->
+        <div class="contact-info-block">
+          <div class="info-card">
+            <h3>📞 <span data-i18n="contact_phone">Phone Number</span></h3>
+            <p class="phone-link">+966 51 234 5678</p>
+          </div>
+          
+          <div class="info-card">
+            <h3>📍 <span data-i18n="contact_loc_title">Location & Hours</span></h3>
+            <p data-i18n="contact_loc_text">King Fahd Road, Al Malaz, Riyadh, Saudi Arabia</p>
+            <p style="margin-top: 8px; color: #888;" data-i18n="contact_hours">Saturday – Thursday: 9:00 AM – 6:00 PM</p>
+          </div>
+
+          <div class="whatsapp-btn-container">
+            <a href="https://wa.me/966512345678" target="_blank" class="btn btn-whatsapp">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="wa-icon"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+              <span data-i18n="contact_whatsapp">WhatsApp Support</span>
+            </a>
+          </div>
+
+          <!-- Maps frame placeholder -->
+          <div class="map-placeholder-container">
+            <div class="map-mock">
+              <div class="map-marker">📍</div>
+              <div class="map-label">AUTO CRAFT Lab</div>
+              <span style="font-size: 0.8rem; color:#bbb;">King Fahd Rd, Riyadh</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Message Form -->
+        <div class="contact-form-block">
+          <h3 data-i18n="contact_form_title">Send Us a Message</h3>
+          
+          <div class="alert alert-success" id="contact-success-msg" style="display:none;" data-i18n="contact_success">
+            Thank you! Your message has been sent successfully.
+          </div>
+
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="contact-name" data-i18n="contact_form_name">Your Name</label>
+              <input type="text" id="contact-name" class="form-control" required placeholder="e.g. Abdullah">
+            </div>
+            
+            <div class="form-group">
+              <label for="contact-email" data-i18n="contact_form_email">Your Email</label>
+              <input type="email" id="contact-email" class="form-control" required placeholder="name@domain.com">
+            </div>
+            
+            <div class="form-group">
+              <label for="contact-msg" data-i18n="contact_form_msg">Message details...</label>
+              <textarea id="contact-msg" class="form-control" rows="5" required placeholder="How can we help your car?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-red w-100" data-i18n="contact_form_submit">Submit Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOGIN PAGE SECTION -->
+    <section id="page-login" class="app-page container">
+      <div class="auth-form-card">
+        <h2 class="text-center" data-i18n="login_title">Sign In to AUTO CRAFT</h2>
+        
+        <div class="alert alert-danger" id="login-error" style="display:none;"></div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email-input" data-i18n="login_email">Email Address</label>
+            <input type="email" id="login-email-input" class="form-control" required placeholder="name@domain.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="login-pwd-input" data-i18n="login_pwd">Password</label>
+            <input type="password" id="login-pwd-input" class="form-control" required placeholder="••••••••">
+          </div>
+
+          <button type="submit" class="btn btn-red w-100" data-i18n="login_submit">Sign In</button>
+        </form>
+
+        <div class="auth-footer text-center">
+          <span data-i18n="login_no_acc">Don't have an account?</span> 
+          <a href="#/register" data-i18n="login_register_link">Create one now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REGISTER PAGE SECTION -->
+    <section id="page-register" class="app-page container">
+      <div class="auth-form-card wide">
+        <h2 class="text-center" data-i18n="register_title">Create Your Profile</h2>
+        <p class="text-center text-muted" data-i18n="register_subtitle" style="margin-bottom:24px;">Provide your details and vehicle information for tailored service schedules.</p>
+
+        <div class="alert alert-danger" id="register-error" style="display:none;"></div>
+
+        <form id="register-form">
+          <div class="register-columns">
+            <!-- Col 1: Account -->
+            <div class="register-col">
+              <h3 class="col-title" data-i18n="register_section_personal">Personal Information</h3>
+              
+              <div class="form-group">
+                <label for="reg-name" data-i18n="register_name">Full Name</label>
+                <input type="text" id="reg-name" class="form-control" required placeholder="e.g. Ahmed Ali">
+              </div>
+
+              <div class="form-group">
+                <label for="reg-phone" data-i18n="register_phone">Phone Number</label>
+                <input type="text" id="reg-phone" class="form-control" required placeholder="e.g. +966512345678">
+              </div>
+
+              <div class="form-group">
+                <label for="reg-email" data-i18n="login_email">Email Address</label>
+                <input type="email" id="reg-email" class="form-control" required placeholder="name@domain.com">
+              </div>
+
+              <div class="form-group">
+                <label for="reg-pwd" data-i18n="login_pwd">Password</label>
+                <input type="password" id="reg-pwd" class="form-control" required placeholder="Min 6 characters">
+              </div>
+            </div>
+
+            <!-- Col 2: Vehicle -->
+            <div class="register-col">
+              <h3 class="col-title" data-i18n="register_section_car">Vehicle Information</h3>
+
+              <div class="form-group">
+                <label for="reg-brand" data-i18n="register_car_brand">Car Brand</label>
+                <input type="text" id="reg-brand" class="form-control" required placeholder="e.g. Porsche, BMW">
+              </div>
+
+              <div class="form-group">
+                <label for="reg-model" data-i18n="register_car_model">Model</label>
+                <input type="text" id="reg-model" class="form-control" required placeholder="e.g. 911 Carrera, X5">
+              </div>
+
+              <div class="form-group">
+                <label for="reg-year" data-i18n="register_car_year">Production Year</label>
+                <input type="number" id="reg-year" class="form-control" required min="1950" max="2027" placeholder="e.g. 2022">
+              </div>
+
+              <div class="form-group">
+                <label for="reg-plate" data-i18n="register_car_plate">License Plate</label>
+                <input type="text" id="reg-plate" class="form-control" required placeholder="e.g. ABC 1234">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-red w-100" style="margin-top: 16px;" data-i18n="register_submit">Register Profile</button>
+        </form>
+
+        <div class="auth-footer text-center">
+          <span data-i18n="register_has_acc">Already have an account?</span> 
+          <a href="#/login" data-i18n="register_login_link">Sign In here</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CUSTOMER DASHBOARD SECTION -->
+    <section id="page-dashboard" class="app-page container">
+      <div class="dashboard-header animate-fade-in">
+        <div>
+          <h1 class="welcome-heading"><span data-i18n="dashboard_welcome">Welcome back,</span> <span id="dash-welcome-name">Client</span></h1>
+        </div>
+        <a href="#/book" class="btn btn-red" data-i18n="nav_book">Book Appointment</a>
+      </div>
+
+      <div class="dashboard-grid">
+        
+        <!-- Left side: Cars & Profiles -->
+        <div class="dash-sidebar">
+          
+          <!-- Car Card -->
+          <div class="dash-card">
+            <h3 class="card-title" data-i18n="dashboard_car_info">My Vehicle Info</h3>
+            <div id="dash-car-card">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Profile Details & Edit -->
+          <div class="dash-card">
+            <div id="dash-profile-info-block">
+              <button class="btn btn-border w-100" id="dash-edit-profile-btn" data-i18n="dashboard_edit_btn">Edit Profile & Vehicle</button>
+            </div>
+            
+            <div id="dash-profile-edit-block" style="display:none;">
+              <h4 style="color:#fff; margin-bottom:12px;" data-i18n="dashboard_edit_btn">Edit Profile</h4>
+              <form id="dash-profile-form">
+                <div class="form-group sm">
+                  <label data-i18n="register_name">Full Name</label>
+                  <input type="text" id="edit-name" class="form-control" required>
+                </div>
+                <div class="form-group sm">
+                  <label data-i18n="register_phone">Phone</label>
+                  <input type="text" id="edit-phone" class="form-control" required>
+                </div>
+                <div class="form-group sm">
+                  <label data-i18n="login_email">Email</label>
+                  <input type="email" id="edit-email" class="form-control" required>
+                </div>
+                
+                <h5 style="color:#888; margin: 12px 0 6px 0;" data-i18n="register_section_car">Car Details</h5>
+                <div class="form-group sm">
+                  <input type="text" id="edit-brand" class="form-control" data-i18n-placeholder="register_car_brand" required>
+                </div>
+                <div class="form-group sm">
+                  <input type="text" id="edit-model" class="form-control" data-i18n-placeholder="register_car_model" required>
+                </div>
+                <div class="form-group sm">
+                  <input type="number" id="edit-year" class="form-control" data-i18n-placeholder="register_car_year" required>
+                </div>
+                <div class="form-group sm">
+                  <input type="text" id="edit-plate" class="form-control" data-i18n-placeholder="register_car_plate" required>
+                </div>
+
+                <div class="edit-actions-grid">
+                  <button type="submit" class="btn btn-red btn-xs" id="dash-save-edit-btn" data-i18n="dashboard_save_btn">Save Changes</button>
+                  <button type="button" class="btn btn-border btn-xs" id="dash-cancel-edit-btn" data-i18n="dashboard_cancel_btn">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Submission Feedback Review -->
+          <div class="dash-card review-card-block">
+            <h3 class="card-title" data-i18n="dashboard_review_title">Rate Our Service</h3>
+            <form id="dash-review-form">
+              <div class="form-group sm">
+                <select id="review-rating-select" class="form-control" required>
+                  <option value="">-- Star Rating --</option>
+                  <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                  <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                  <option value="3">⭐⭐⭐ (3/5)</option>
+                  <option value="2">⭐⭐ (2/5)</option>
+                  <option value="1">⭐ (1/5)</option>
+                </select>
+              </div>
+              <div class="form-group sm">
+                <textarea id="review-comment-input" class="form-control" rows="3" placeholder="Tell us about your experience..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-red btn-sm w-100" id="dash-review-submit-btn" data-i18n="dashboard_review_submit">Submit Review</button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Right side: Bookings Log -->
+        <div class="dash-main">
+          
+          <div class="dash-card">
+            <h3 class="card-title" data-i18n="dashboard_upcoming">Upcoming Bookings</h3>
+            <div class="bookings-vertical-list" id="dash-upcoming-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <h3 class="card-title" data-i18n="dashboard_history">Service History</h3>
+            <div class="bookings-vertical-list" id="dash-history-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. ADMIN DASHBOARD SECTION -->
+    <section id="page-admin" class="app-page container">
+      <div class="admin-header">
+        <h1 class="welcome-heading" data-i18n="admin_title">Control Center</h1>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-title" data-i18n="admin_pending_tasks">Pending Requests</span>
+          <span class="metric-number" id="stat-pending">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-title" data-i18n="admin_active_bookings">Total Scheduled</span>
+          <span class="metric-number" id="stat-active">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-title" data-i18n="admin_est_revenue">Estimated Revenue</span>
+          <span class="metric-number text-red" id="stat-revenue">$0</span>
+        </div>
+      </div>
+
+      <!-- Filters & Bookings Main Panel -->
+      <div class="admin-grid-layout">
+        
+        <!-- Column 1: Filter & Bookings -->
+        <div class="admin-main-panel">
+          <div class="dash-card">
+            <!-- Filter Bar -->
+            <div class="admin-filter-bar">
+              <input type="text" id="admin-filter-search" class="form-control" data-i18n-placeholder="admin_filter_search" placeholder="Search Customer / Plate...">
+              
+              <select id="admin-filter-status" class="form-control">
+                <option value="" data-i18n="admin_filter_status">All Statuses</option>
+                <option value="pending">Pending Review</option>
+                <option value="accepted">Scheduled</option>
+                <option value="rescheduled">Rescheduled</option>
+                <option value="completed">Completed</option>
+                <option value="rejected">Rejected</option>
+              </select>
+
+              <input type="date" id="admin-filter-date" class="form-control">
+            </div>
+
+            <div class="admin-bookings-vertical-container" id="admin-bookings-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Slots Management & Reports -->
+        <div class="admin-side-panel">
+          
+          <!-- Slots Panel -->
+          <div class="dash-card">
+            <h3 class="card-title" data-i18n="admin_manage_slots">Manage Time Slots</h3>
+            
+            <form id="admin-add-slot-form" class="admin-inline-form">
+              <input type="date" id="admin-new-slot-date" class="form-control sm" required>
+              <select id="admin-new-slot-time" class="form-control sm" required>
+                <option value="">Time</option>
+                <option value="09:00">09:00 AM</option>
+                <option value="10:30">10:30 AM</option>
+                <option value="13:00">01:00 PM</option>
+                <option value="14:30">02:30 PM</option>
+                <option value="16:00">04:00 PM</option>
+              </select>
+              <button type="submit" class="btn btn-red btn-sm">+</button>
+            </form>
+
+            <div class="admin-slots-scroll-grid" id="admin-slots-grid">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Popularity Stats -->
+          <div class="dash-card">
+            <h3 class="card-title" data-i18n="admin_service_distribution">Service Popularity</h3>
+            <div class="report-bars-container" id="report-service-bars">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Trend stats -->
+          <div class="dash-card">
+            <h3 class="card-title" data-i18n="admin_daily_bookings">Daily Booking Trends</h3>
+            <div class="report-bars-container" id="report-daily-bars">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. BOOKING FORM VIEW -->
+    <section id="page-booking" class="app-page container">
+      <div class="booking-wizard-card">
+        <h1 class="section-title text-center" data-i18n="booking_title">Book Your Service</h1>
+        
+        <div class="alert alert-danger" id="booking-error" style="display:none;"></div>
+
+        <!-- Success Block -->
+        <div id="booking-success" style="display:none; text-align:center; padding: 24px 0;" class="animate-fade-in">
+          <div style="font-size: 4rem; color: #25d366; margin-bottom: 12px;">✓</div>
+          <h2 style="color:#fff; margin-bottom:8px;" data-i18n="booking_success_msg">Appointment requested successfully!</h2>
+          <p class="text-muted" style="margin-bottom:24px;">You will receive an SMS/WhatsApp confirmation shortly. Redirecting to dashboard...</p>
+          
+          <div class="success-booking-summary">
+            <div style="font-weight:bold; color:#fff; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom:8px; margin-bottom:12px;">Booking Summary</div>
+            <div class="sbs-row"><span>Service:</span> <span id="success-summary-service"></span></div>
+            <div class="sbs-row"><span>Date:</span> <span id="success-summary-date"></span></div>
+            <div class="sbs-row"><span>Time:</span> <span id="success-summary-time"></span></div>
+          </div>
+        </div>
+
+        <div id="booking-form-content">
+          <!-- Step 1: Services dropdown -->
+          <div class="booking-step-block">
+            <h3 class="step-title"><span class="step-num">1</span> <span data-i18n="booking_step_1">Select Service Type</span></h3>
+            <select id="booking-service-select" class="form-control">
+              <!-- Rendered dynamically -->
+            </select>
+          </div>
+
+          <!-- Step 2: Custom Calendar Grid -->
+          <div class="booking-step-block">
+            <h3 class="step-title"><span class="step-num">2</span> <span data-i18n="booking_step_2">Select Date</span></h3>
+            <div class="calendar-wrapper">
+              <div class="calendar-days-scroll" id="booking-calendar-grid">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Slots grid -->
+          <div class="booking-step-block">
+            <h3 class="step-title"><span class="step-num">3</span> <span data-i18n="booking_step_3">Select Time Slot</span></h3>
+            <div class="slots-grid-container" id="booking-slots-container">
+              <!-- Rendered dynamically on calendar selection -->
+            </div>
+          </div>
+
+          <!-- Step 4: Notes -->
+          <div class="booking-step-block">
+            <h3 class="step-title"><span class="step-num">4</span> <span data-i18n="booking_step_4">Additional Notes</span></h3>
+            <textarea id="booking-notes-input" class="form-control" rows="4" data-i18n-placeholder="booking_notes_placeholder" placeholder="Describe any specific symptoms or custom requirements..."></textarea>
+          </div>
+
+          <button id="booking-submit-btn" class="btn btn-red w-100" style="margin-top: 24px;" data-i18n="booking_confirm_btn">Confirm Appointment</button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       RESCHEDULE MODAL DIALOG OVERLAY (ADMIN ONLY)
+       ========================================== -->
+  <div class="modal-overlay" id="admin-reschedule-modal">
+    <div class="modal-card animate-slide-up">
+      <div class="modal-header">
+        <h3 data-i18n="admin_reschedule_modal_title">Select Reschedule Time</h3>
+        <button class="modal-close-btn" id="admin-reschedule-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <label style="color:#bbb; font-size:0.85rem; margin-bottom:8px; display:block;" data-i18n="booking_step_2">Select Date</label>
+        <div class="modal-date-picker-scroll" id="reschedule-date-grid">
+          <!-- Populated in admin.js -->
+        </div>
+
+        <label style="color:#bbb; font-size:0.85rem; margin:16px 0 8px 0; display:block;" data-i18n="booking_step_3">Select Time Slot</label>
+        <div class="modal-time-slots-grid" id="reschedule-slots-grid">
+          <!-- Populated in admin.js -->
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-red btn-sm" id="admin-reschedule-submit" data-i18n="admin_reschedule_submit">Confirm Change</button>
+        <button class="btn btn-border btn-sm" id="admin-reschedule-cancel" data-i18n="dashboard_cancel_btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="app-footer">
+    <div class="footer-container container">
+      <div class="footer-brand">
+        <span class="logo-white">AUTO</span><span class="logo-red">CRAFT</span>
+        <p class="footer-slogan" data-i18n="footer_slogan">Engineered Precision, Artisanal Care.</p>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer_copy">© 2026 AUTO CRAFT. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       SCRIPT LOADING
+       ========================================== -->
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
